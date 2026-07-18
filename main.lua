@@ -1,142 +1,67 @@
--- [[ ANIME HUB TSB PREMIUM - FIXED SUB-BACKGROUND TRANSPARENCY ]]
-local Players, TweenService, UserInputService, RunService, Stats = game:GetService("Players"), game:GetService("TweenService"), game:GetService("UserInputService"), game:GetService("RunService"), game:GetService("Stats")
-local Player = Players.LocalPlayer
-local PlayerGui = Player:WaitForChild("PlayerGui")
-
-if PlayerGui:FindFirstChild("AnimeHubTSB") then PlayerGui.AnimeHubTSB:Destroy() end
-local ScreenGui = Instance.new("ScreenGui", PlayerGui) ScreenGui.Name = "AnimeHubTSB" ScreenGui.ResetOnSpawn = false
-
--- 1. INTRO ANIME HUB TSB
-local IntroText = Instance.new("TextLabel", ScreenGui) IntroText.Size, IntroText.Text, IntroText.TextColor3, IntroText.Font, IntroText.TextSize, IntroText.TextTransparency, IntroText.BackgroundTransparency, IntroText.ZIndex = UDim2.new(1, 0, 1, 0), "Anime Hub TSB", Color3.fromRGB(230, 40, 40), Enum.Font.FredokaOne, 10, 1, 1, 100
-local SubText = Instance.new("TextLabel", IntroText) SubText.Size, SubText.Position, SubText.Text, SubText.TextColor3, SubText.Font, SubText.TextSize, SubText.TextTransparency, SubText.BackgroundTransparency, SubText.ZIndex = UDim2.new(1, 0, 0, 30), UDim2.new(0, 0, 0.5, 40), "Update 1.0", Color3.fromRGB(200, 200, 200), Enum.Font.FredokaOne, 10, 1, 1, 100
-local IntroStroke = Instance.new("UIStroke", IntroText) IntroStroke.Color, IntroStroke.Thickness, IntroStroke.Transparency = Color3.fromRGB(0, 0, 0), 3, 1
-TweenService:Create(IntroText, TweenInfo.new(0.8, Enum.EasingStyle.Back, Enum.EasingDirection.Out), {TextSize = 55, TextTransparency = 0}):Play()
-TweenService:Create(SubText, TweenInfo.new(0.8, Enum.EasingStyle.Back, Enum.EasingDirection.Out), {TextSize = 20, TextTransparency = 0.4}):Play()
-TweenService:Create(IntroStroke, TweenInfo.new(0.8), {Transparency = 0}):Play() task.wait(2.2)
-TweenService:Create(IntroText, TweenInfo.new(0.5), {TextTransparency = 1}):Play() task.wait(0.5) IntroText:Destroy()
-
--- 2. MAIN IMAGE BACKGROUND
-local MainImage = Instance.new("ImageLabel", ScreenGui) MainImage.Name, MainImage.Size, MainImage.Position, MainImage.Image, MainImage.ScaleType, MainImage.BackgroundTransparency, MainImage.Active, MainImage.Draggable, MainImage.ZIndex = "MainImage", UDim2.new(0, 480, 0, 340), UDim2.new(0.5, -240, 0.5, -170), "rbxassetid://111292397714901", Enum.ScaleType.Crop, 0, true, true, 1
-Instance.new("UICorner", MainImage).CornerRadius = UDim.new(0, 12)
-local MainStroke = Instance.new("UIStroke", MainImage) MainStroke.Color, MainStroke.Thickness = Color3.fromRGB(230, 40, 40), 2
-
-local ToggleBtn = Instance.new("TextButton", ScreenGui) ToggleBtn.Size, ToggleBtn.Position, ToggleBtn.Text, ToggleBtn.BackgroundColor3, ToggleBtn.TextColor3, ToggleBtn.Font, ToggleBtn.TextSize, ToggleBtn.Visible, ToggleBtn.ZIndex = UDim2.new(0, 140, 0, 35), UDim2.new(0, 15, 0.5, -17), "💥 Open Anime Hub TSB", Color3.fromRGB(45, 15, 15), Color3.fromRGB(255, 255, 255), Enum.Font.FredokaOne, 10, false, 20
-Instance.new("UICorner", ToggleBtn).CornerRadius = UDim.new(0, 8)
-local TBtnStroke = Instance.new("UIStroke", ToggleBtn) TBtnStroke.Color, TBtnStroke.Thickness = Color3.fromRGB(255, 40, 40), 1.2
-
-local MinBtn = Instance.new("TextButton", MainImage) MinBtn.Size, MinBtn.Position, MinBtn.Text, MinBtn.Font, MinBtn.TextSize, MinBtn.TextColor3, MinBtn.BackgroundTransparency, MinBtn.ZIndex = UDim2.new(0, 30, 0, 30), UDim2.new(1, -40, 0, 5), "—", Enum.Font.FredokaOne, 14, Color3.fromRGB(255, 255, 255), 1, 5
-MinBtn.MouseButton1Click:Connect(function() MainImage.Visible, ToggleBtn.Visible = false, true end)
-ToggleBtn.MouseButton1Click:Connect(function() MainImage.Visible, ToggleBtn.Visible = true, false end)
-
--- 3. PROFILE (GIỮ NỀN TRONG SUỐT)
-local ProfileFrame = Instance.new("Frame", MainImage) ProfileFrame.Size, ProfileFrame.Position, ProfileFrame.BackgroundTransparency, ProfileFrame.ZIndex = UDim2.new(0, 110, 0, 45), UDim2.new(0, 10, 1, -55), 1, 3
-local AvatarImage = Instance.new("ImageLabel", ProfileFrame) AvatarImage.Size, AvatarImage.Position, AvatarImage.BackgroundTransparency, AvatarImage.ZIndex = UDim2.new(0, 36, 0, 36), UDim2.new(0, 0, 0.5, -18), 1, 4
-Instance.new("UICorner", AvatarImage).CornerRadius = UDim.new(1, 0)
-local AvStroke = Instance.new("UIStroke", AvatarImage) AvStroke.Color = Color3.fromRGB(230, 40, 40)
-AvatarImage.Image = Players:GetUserThumbnailAsync(Player.UserId, Enum.ThumbnailType.HeadShot, Enum.ThumbnailSize.Size420x420)
-local NameLabel = Instance.new("TextLabel", ProfileFrame) NameLabel.Size, NameLabel.Position, NameLabel.Text, NameLabel.TextColor3, NameLabel.Font, NameLabel.TextSize, NameLabel.TextXAlignment, NameLabel.TextTruncate, NameLabel.BackgroundTransparency, NameLabel.ZIndex = UDim2.new(1, -42, 1, 0), UDim2.new(0, 42, 0, 0), Player.DisplayName, Color3.fromRGB(255, 255, 255), Enum.Font.FredokaOne, 10, Enum.TextXAlignment.Left, Enum.TextTruncate.AtEnd, 1, 4
-Instance.new("UIStroke", NameLabel).Color = Color3.fromRGB(0, 0, 0)
-
--- 4. HOLDER & CONTENT BOXES (KHUNG CHỨA TOÀN BỘ TRONG SUỐT)
-local TabHolder = Instance.new("Frame", MainImage) TabHolder.Size, TabHolder.Position, TabHolder.BackgroundTransparency, TabHolder.ZIndex = UDim2.new(0, 110, 1, -115), UDim2.new(0, 10, 0, 45), 1, 2
-local Content = Instance.new("Frame", MainImage) Content.Size, Content.Position, Content.BackgroundTransparency, Content.ZIndex = UDim2.new(1, -145, 1, -60), UDim2.new(0, 135, 0, 45), 1, 2
-local tabs, f = {}, {}
-
-local function createTab(name)
-    -- Giữ nguyên màu nền nút Tab cũ
-    local btn = Instance.new("TextButton", TabHolder) btn.Size, btn.Position, btn.Text, btn.BackgroundColor3, btn.TextColor3, btn.Font, btn.TextSize, btn.ZIndex = UDim2.new(1, 0, 0, 22), UDim2.new(0, 0, 0, (#tabs * 24)), name, Color3.fromRGB(30, 15, 15), Color3.fromRGB(240, 200, 200), Enum.Font.FredokaOne, 9, 3
-    Instance.new("UICorner", btn).CornerRadius = UDim.new(0, 5) local s = Instance.new("UIStroke", btn) s.Color = Color3.fromRGB(230, 40, 40)
-    -- Khung phụ cuộn trang (ScrollingFrame) được XÓA BỎ NỀN hoàn toàn (BackgroundTransparency = 1)
-    local sf = Instance.new("ScrollingFrame", Content) sf.Name, sf.Size, sf.Visible, sf.BackgroundTransparency, sf.CanvasSize, sf.ScrollBarThickness, sf.ZIndex = name, UDim2.new(1, 0, 1, 0), false, 1, UDim2.new(0, 0, 2.2, 0), 2, 3
-    table.insert(tabs, btn) f[name] = sf
-    btn.MouseButton1Click:Connect(function()
-        for _, oBtn in ipairs(tabs) do oBtn.BackgroundColor3, oBtn.TextColor3 = Color3.fromRGB(30, 15, 15), Color3.fromRGB(240, 200, 200) end
-        for _, oFrame in pairs(f) do oFrame.Visible = false end btn.BackgroundColor3, btn.TextColor3, sf.Visible = Color3.fromRGB(95, 25, 25), Color3.new(1, 1, 1), true
-    end)
+local p,ts,uis,rs,st,vim=game:GetService("Players"),game:GetService("TweenService"),game:GetService("UserInputService"),game:GetService("RunService"),game:GetService("Stats"),game:GetService("VirtualInputManager")
+local lp=p.LocalPlayer local pg=lp:WaitForChild("PlayerGui")
+if pg:FindFirstChild("AnimeHubTSB") then pg.AnimeHubTSB:Destroy() end
+local sg=Instance.new("ScreenGui",pg) sg.Name,sg.ResetOnSpawn="AnimeHubTSB",false
+local it=Instance.new("TextLabel",sg) it.Size,it.Text,it.TextColor3,it.Font,it.TextSize,it.TextTransparency,it.BackgroundTransparency,it.ZIndex=UDim2.new(1,0,1,0),"AnimeHubTSB",Color3.fromRGB(230,40,40),Enum.Font.FredokaOne,10,1,1,100
+local stx=Instance.new("TextLabel",it) stx.Size,stx.Position,stx.Text,stx.TextColor3,stx.Font,stx.TextSize,stx.TextTransparency,stx.BackgroundTransparency,stx.ZIndex=UDim2.new(1,0,0,50),UDim2.new(0,0,0.5,40),"Creator: DINH_KHOI28215\nUpdate: 1.5",Color3.fromRGB(200,200,200),Enum.Font.FredokaOne,10,1,1,100
+local is=Instance.new("UIStroke",it) is.Color,is.Thickness,is.Transparency=Color3.new(0,0,0),3,1
+ts:Create(it,TweenInfo.new(0.8,Enum.EasingStyle.Back,Enum.EasingDirection.Out),{TextSize=55,TextTransparency=0}):Play()
+ts:Create(stx,TweenInfo.new(0.8,Enum.EasingStyle.Back,Enum.EasingDirection.Out),{TextSize=18,Position=UDim2.new(0,0,0.5,50),TextTransparency=0}):Play()
+ts:Create(is,TweenInfo.new(0.8),{Transparency=0}):Play() task.wait(2.5)
+ts:Create(it,TweenInfo.new(0.5),{TextTransparency=1}):Play() ts:Create(stx,TweenInfo.new(0.5),{TextTransparency=1}):Play() ts:Create(is,TweenInfo.new(0.5),{Transparency=1}):Play() task.wait(0.5) it:Destroy()
+local csp,cjp=16,50 task.spawn(function() while task.wait(0.1) do pcall(function() if lp.Character and lp.Character:FindFirstChild("Humanoid") then local h=lp.Character.Humanoid if h.WalkSpeed~=csp and csp~=16 then h.WalkSpeed=csp end if h.JumpPower~=cjp and cjp~=50 then h.UseJumpPower,h.JumpPower=true,cjp end end end) end end)
+local mi=Instance.new("ImageLabel",sg) mi.Name,mi.Size,mi.Position,mi.Image,mi.ScaleType,mi.Active,mi.Draggable,mi.ZIndex="MainImage",UDim2.new(0,480,0,340),UDim2.new(0.5,-240,0.5,-170),"rbxassetid://111292397714901",Enum.ScaleType.Crop,true,true,1
+Instance.new("UICorner",mi).CornerRadius=UDim.new(0,12) local ms=Instance.new("UIStroke",mi) ms.Color,ms.Thickness=Color3.fromRGB(230,40,40),2
+local tb=Instance.new("TextButton",sg) tb.Size,tb.Position,tb.Text,tb.BackgroundColor3,tb.TextColor3,tb.Font,tb.TextSize,tb.Visible,tb.ZIndex=UDim2.new(0,140,0,35),UDim2.new(0,15,0.5,-17),"💥 Open Anime Hub TSB",Color3.fromRGB(45,15,15),Color3.new(1,1,1),Enum.Font.FredokaOne,10,false,20
+Instance.new("UICorner",tb).CornerRadius=UDim.new(0,8) Instance.new("UIStroke",tb).Color=Color3.fromRGB(255,40,40)
+local mb=Instance.new("TextButton",mi) mb.Size,mb.Position,mb.Text,mb.Font,mb.TextSize,mb.TextColor3,mb.BackgroundTransparency,mb.ZIndex=UDim2.new(0,30,0,30),UDim2.new(1,-40,0,5),"—",Enum.Font.FredokaOne,14,Color3.new(1,1,1),1,5
+mb.MouseButton1Click:Connect(function() mi.Visible,tb.Visible=false,true end) tb.MouseButton1Click:Connect(function() mi.Visible,tb.Visible=true,false end)
+local pf=Instance.new("Frame",mi) pf.Size,pf.Position,pf.BackgroundTransparency,pf.ZIndex=UDim2.new(0,110,0,45),UDim2.new(0,10,1,-55),1,3
+local ai=Instance.new("ImageLabel",pf) ai.Size,ai.Position,ai.BackgroundTransparency,ai.ZIndex=UDim2.new(0,36,0,36),UDim2.new(0,0,0.5,-18),1,4 Instance.new("UICorner",ai).CornerRadius=UDim.new(1,0) Instance.new("UIStroke",ai).Color=Color3.fromRGB(230,40,40) ai.Image=p:GetUserThumbnailAsync(lp.UserId,Enum.ThumbnailType.HeadShot,Enum.ThumbnailSize.Size420x420)
+local nl=Instance.new("TextLabel",pf) nl.Size,nl.Position,nl.Text,nl.TextColor3,nl.Font,nl.TextSize,nl.TextXAlignment,nl.TextTruncate,nl.BackgroundTransparency,nl.ZIndex=UDim2.new(1,-42,1,0),UDim2.new(0,42,0,0),lp.DisplayName,Color3.new(1,1,1),Enum.Font.FredokaOne,10,Enum.TextXAlignment.Left,Enum.TextTruncate.AtEnd,1,4 Instance.new("UIStroke",nl).Color=Color3.new(0,0,0)
+local th=Instance.new("Frame",mi) th.Size,th.Position,th.BackgroundTransparency,th.ZIndex=UDim2.new(0,110,1,-115),UDim2.new(0,10,0,45),1,2
+local ct=Instance.new("Frame",mi) ct.Size,ct.Position,ct.BackgroundTransparency,ct.ZIndex=UDim2.new(1,-145,1,-60),UDim2.new(0,135,0,45),1,2
+local tabs,f={},{}
+local function createTab(n)
+    local b=Instance.new("TextButton",th) b.Size,b.Position,b.Text,b.BackgroundColor3,b.TextColor3,b.Font,b.TextSize,b.ZIndex=UDim2.new(1,0,0,22),UDim2.new(0,0,0,(#tabs*24)),n,Color3.fromRGB(30,15,15),Color3.fromRGB(240,200,200),Enum.Font.FredokaOne,9,3 Instance.new("UICorner",b).CornerRadius=UDim.new(0,5) Instance.new("UIStroke",b).Color=Color3.fromRGB(230,40,40)
+    local sf=Instance.new("ScrollingFrame",ct) sf.Name,sf.Size,sf.Visible,sf.BackgroundTransparency,sf.CanvasSize,sf.ScrollBarThickness,sf.ZIndex=n,UDim2.new(1,0,1,0),false,1,UDim2.new(0,0,2.5,0),2,3 table.insert(tabs,b) f[n]=sf
+    b.MouseButton1Click:Connect(function() for _,ot in ipairs(tabs) do ot.BackgroundColor3,ot.TextColor3=Color3.fromRGB(30,15,15),Color3.fromRGB(240,200,200) end for _,of in pairs(f) do of.Visible=false end b.BackgroundColor3,b.TextColor3,sf.Visible=Color3.fromRGB(95,25,25),Color3.new(1,1,1),true end)
 end
-
-local function createToggle(parent, name, yPos, default, callback)
-    -- Nút bật/tắt chức năng vẫn giữ màu nền riêng biệt
-    local btn = Instance.new("TextButton", parent) btn.Size, btn.Position, btn.Text, btn.BackgroundColor3, btn.TextColor3, btn.Font, btn.TextSize, btn.ZIndex = UDim2.new(0.95, 0, 0, 32), UDim2.new(0.025, 0, 0, yPos), name .. (default and " [ON]" or " [OFF]"), default and Color3.fromRGB(95, 25, 25) or Color3.fromRGB(30, 15, 15), Color3.fromRGB(255, 255, 255), Enum.Font.FredokaOne, 10, 4
-    Instance.new("UICorner", btn).CornerRadius = UDim.new(0, 6) local s = Instance.new("UIStroke", btn) s.Color = Color3.fromRGB(230, 40, 40)
-    local enabled = default
-    btn.MouseButton1Click:Connect(function() enabled = not enabled btn.BackgroundColor3 = enabled and Color3.fromRGB(95, 25, 25) or Color3.fromRGB(30, 15, 15) btn.Text = name .. (enabled and " [ON]" or " [OFF]") callback(enabled) end)
+local function createToggle(par,n,y,d,cb)
+    local b=Instance.new("TextButton",par) b.Size,b.Position,b.Text=UDim2.new(0.95,0,0,32),UDim2.new(0.025,0,0,y),n..(d and " [ON]" or " [OFF]") b.BackgroundColor3=d and Color3.fromRGB(95,25,25) or Color3.fromRGB(30,15,15) b.TextColor3,b.Font,b.TextSize,b.ZIndex=Color3.new(1,1,1),Enum.Font.FredokaOne,10,4 Instance.new("UICorner",b).CornerRadius=UDim.new(0,6) Instance.new("UIStroke",b).Color=Color3.fromRGB(230,40,40) local en=d
+    b.MouseButton1Click:Connect(function() en=not en b.BackgroundColor3=en and Color3.fromRGB(95,25,25) or Color3.fromRGB(30,15,15) b.Text=n..(en and " [ON]" or " [OFF]") cb(en) end)
 end
-
-local function createSlider(parent, text, min, max, default, yPos, callback)
-    -- Thanh kéo Slider vẫn giữ màu nền riêng biệt để phân biệt thanh kéo
-    local sliderBg = Instance.new("Frame", parent) sliderBg.Size, sliderBg.Position, sliderBg.BackgroundColor3, sliderBg.ZIndex = UDim2.new(0.95, 0, 0, 42), UDim2.new(0.025, 0, 0, yPos), Color3.fromRGB(30, 15, 15), 4
-    Instance.new("UICorner", sliderBg).CornerRadius = UDim.new(0, 6) local s = Instance.new("UIStroke", sliderBg) s.Color = Color3.fromRGB(230, 40, 40)
-    local label = Instance.new("TextLabel", sliderBg) label.Size, label.Position, label.Text, label.TextColor3, label.Font, label.TextSize, label.TextXAlignment, label.BackgroundTransparency, label.ZIndex = UDim2.new(0.7, 0, 0.5, 0), UDim2.new(0, 10, 0, 2), text, Color3.fromRGB(255, 255, 255), Enum.Font.FredokaOne, 9, Enum.TextXAlignment.Left, 1, 5
-    local valLabel = Instance.new("TextLabel", sliderBg) valLabel.Size, valLabel.Position, valLabel.Text, valLabel.TextColor3, valLabel.Font, valLabel.TextSize, valLabel.TextXAlignment, valLabel.BackgroundTransparency, valLabel.ZIndex = UDim2.new(0.25, 0, 0.5, 0), UDim2.new(0.7, -10, 0, 2), tostring(default), Color3.fromRGB(255, 60, 60), Enum.Font.FredokaOne, 9, Enum.TextXAlignment.Right, 1, 5
-    local track = Instance.new("Frame", sliderBg) track.Size, track.Position, track.BackgroundColor3, track.BorderSizePixel, track.ZIndex = UDim2.new(1, -20, 0, 4), UDim2.new(0, 10, 0.7, -2), Color3.fromRGB(20, 5, 5), 0, 5
-    local fill = Instance.new("Frame", track) fill.Size, fill.BackgroundColor3, fill.BorderSizePixel, fill.ZIndex = UDim2.new((default - min) / (max - min), 0, 1, 0), Color3.fromRGB(255, 40, 40), 0, 5
-    local trigger = Instance.new("Frame", track) trigger.Size, trigger.Position, trigger.BackgroundColor3, trigger.ZIndex = UDim2.new(0, 10, 0, 10), UDim2.new((default - min) / (max - min), -5, 0.5, -5), Color3.fromRGB(255, 255, 255), 5
-    Instance.new("UICorner", trigger).CornerRadius = UDim.new(1, 0) local dragging = false
-    local function update(input)
-        local pos = math.clamp((input.Position.X - track.AbsolutePosition.X) / track.AbsoluteSize.X, 0, 1) local value = math.floor(min + ((max - min) * pos))
-        valLabel.Text = tostring(value) fill.Size = UDim2.new(pos, 0, 1, 0) trigger.Position = UDim2.new(pos, -5, 0.5, -5) callback(value)
-    end
-    trigger.InputBegan:Connect(function(input) if input.UserInputType == Enum.UserInputType.MouseButton1 or input.UserInputType == Enum.UserInputType.Touch then dragging = true end end)
-    UserInputService.InputEnded:Connect(function(input) if input.UserInputType == Enum.UserInputType.MouseButton1 or input.UserInputType == Enum.UserInputType.Touch then dragging = false end end)
-    UserInputService.InputChanged:Connect(function(input) if dragging and (input.UserInputType == Enum.UserInputType.MouseMovement or input.UserInputType == Enum.UserInputType.Touch) then update(input) end end)
+local function createSlider(par,t,mn,mx,d,y,cb)
+    local sb=Instance.new("Frame",par) sb.Size,sb.Position,sb.BackgroundColor3,sb.ZIndex=UDim2.new(0.95,0,0,42),UDim2.new(0.025,0,0,y),Color3.fromRGB(30,15,15),4 Instance.new("UICorner",sb).CornerRadius=UDim.new(0,6) Instance.new("UIStroke",sb).Color=Color3.fromRGB(230,40,40)
+    local l=Instance.new("TextLabel",sb) l.Size,l.Position,l.Text,l.TextColor3,l.Font,l.TextSize,l.TextXAlignment,l.BackgroundTransparency,l.ZIndex=UDim2.new(0.7,0,0.5,0),UDim2.new(0,10,0,2),t,Color3.new(1,1,1),Enum.Font.FredokaOne,9,Enum.TextXAlignment.Left,1,5
+    local vl=Instance.new("TextLabel",sb) vl.Size,vl.Position,vl.Text,vl.TextColor3,vl.Font,vl.TextSize,vl.TextXAlignment,vl.BackgroundTransparency,vl.ZIndex=UDim2.new(0.25,0,0.5,0),UDim2.new(0.7,-10,0,2),tostring(d),Color3.fromRGB(255,60,60),Enum.Font.FredokaOne,9,Enum.TextXAlignment.Right,1,5
+    local tk=Instance.new("Frame",sb) tk.Size,tk.Position,tk.BackgroundColor3,tk.BorderSizePixel,tk.ZIndex=UDim2.new(1,-20,0,4),UDim2.new(0,10,0.7,-2),Color3.fromRGB(20,5,5),0,5
+    local fl=Instance.new("Frame",tk) fl.Size,fl.BackgroundColor3,fl.BorderSizePixel,fl.ZIndex=UDim2.new((d-mn)/(mx-mn),0,1,0),Color3.fromRGB(255,40,40),0,5
+    local tg=Instance.new("Frame",tk) tg.Size,tg.Position,tg.BackgroundColor3,tg.ZIndex=UDim2.new(0,10,0,10),UDim2.new((d-mn)/(mx-mn),-5,0.5,-5),Color3.new(1,1,1),5 Instance.new("UICorner",tg).CornerRadius=UDim.new(1,0) local drag=false
+    local function upd(i) local pos=math.clamp((i.Position.X-tk.AbsolutePosition.X)/tk.AbsoluteSize.X,0,1) local val=math.floor(mn+((mx-mn)*pos)) vl.Text=tostring(val) fl.Size=UDim2.new(pos,0,1,0) tg.Position=UDim2.new(pos,-5,0.5,-5) cb(val) end
+    tg.InputBegan:Connect(function(i) if i.UserInputType==Enum.UserInputType.MouseButton1 or i.UserInputType==Enum.UserInputType.Touch then drag=true if par:IsA("ScrollingFrame") then par.ScrollingEnabled=false end end end)
+    uis.InputEnded:Connect(function(i) if i.UserInputType==Enum.UserInputType.MouseButton1 or i.UserInputType==Enum.UserInputType.Touch then if drag then drag=false if par:IsA("ScrollingFrame") then par.ScrollingEnabled=true end end end end)
+    uis.InputChanged:Connect(function(i) if drag and (i.UserInputType==Enum.UserInputType.MouseMovement or i.UserInputType==Enum.UserInputType.Touch) then upd(i) end end)
 end
-
--- KHỞI TẠO CÁC TABS
 createTab("Server") createTab("Fps") createTab("Player") createTab("Auto farm") createTab("Combat") createTab("Esp") createTab("Auto block") createTab("Settings")
-
--- 5. CHỨC NĂNG TỪNG TAB
--- SERVER (Khung nhỏ Server đã được XÓA BỎ NỀN - BackgroundTransparency = 1)
-local SBox = Instance.new("Frame", f["Server"]) SBox.Size, SBox.Position, SBox.BackgroundTransparency, SBox.ZIndex = UDim2.new(0.95, 0, 0, 110), UDim2.new(0.025, 0, 0, 10), 1, 4
-local ss = Instance.new("UIStroke", SBox) ss.Color = Color3.fromRGB(230, 40, 40)
-local LatencyLabel = Instance.new("TextLabel", SBox) LatencyLabel.Size, LatencyLabel.Position, LatencyLabel.Text, LatencyLabel.TextColor3, LatencyLabel.Font, LatencyLabel.TextSize, LatencyLabel.BackgroundTransparency, LatencyLabel.ZIndex = UDim2.new(1, -20, 0, 25), UDim2.new(0, 10, 0, 10), "Đo Độ trễ: 0 ms", Color3.new(1,1,1), Enum.Font.FredokaOne, 10, 1, 5
-Instance.new("UIStroke", LatencyLabel).Color = Color3.fromRGB(0,0,0)
-local FpsLabel = Instance.new("TextLabel", SBox) FpsLabel.Size, FpsLabel.Position, FpsLabel.Text, FpsLabel.TextColor3, FpsLabel.Font, FpsLabel.TextSize, FpsLabel.BackgroundTransparency, FpsLabel.ZIndex = UDim2.new(1, -20, 0, 25), UDim2.new(0, 10, 0, 35), "Đo fps: 0", Color3.new(1,1,1), Enum.Font.FredokaOne, 10, 1, 5
-Instance.new("UIStroke", FpsLabel).Color = Color3.fromRGB(0,0,0)
-local PingLabel = Instance.new("TextLabel", SBox) PingLabel.Size, PingLabel.Position, PingLabel.Text, PingLabel.TextColor3, PingLabel.Font, PingLabel.TextSize, PingLabel.BackgroundTransparency, PingLabel.ZIndex = UDim2.new(1, -20, 0, 25), UDim2.new(0, 10, 0, 60), "Đo ping: 0 ms", Color3.new(1,1,1), Enum.Font.FredokaOne, 10, 1, 5
-Instance.new("UIStroke", PingLabel).Color = Color3.fromRGB(0,0,0)
-task.spawn(function() local lastTime = os.clock() RunService.RenderStepped:Connect(function() local currentTime = os.clock() FpsLabel.Text = "Đo fps: " .. tostring(math.floor(1 / (currentTime - lastTime))) lastTime = currentTime PingLabel.Text = "Đo ping: " .. tostring(math.floor(Stats.Network.ServerStatsItem["Data Ping"]:GetValue())) .. " ms" LatencyLabel.Text = "Đo Độ trễ: " .. tostring(math.floor(Stats.Network.ServerStatsItem["Internal Delay"]:GetValue())) .. " ms" end) end)
-
--- FPS
-createToggle(f["Fps"], "🚀 Tăng Fps (Tối ưu hóa Map)", 10, false, function(v) if v then pcall(function() for _, x in ipairs(workspace:GetDescendants()) do if x:IsA("BasePart") then x.Material = Enum.Material.SmoothPlastic if x:IsA("MeshPart") then x.TextureID = "" end elseif x:IsA("Decal") or x:IsA("Texture") then x:Destroy() end end end) end end)
-
--- PLAYER
-createSlider(f["Player"], "Tốc độ (Speed)", 16, 150, 16, 10, function(v) if Player.Character and Player.Character:FindFirstChild("Humanoid") then Player.Character.Humanoid.WalkSpeed = v end end)
-createSlider(f["Player"], "Nhảy cao (Jump Power)", 50, 300, 50, 57, function(v) if Player.Character and Player.Character:FindFirstChild("Humanoid") then Player.Character.Humanoid.UseJumpPower, Player.Character.Humanoid.JumpPower = true, v end end)
-
--- AUTO FARM
-local TargetName, FarmSpeed, AutoFarmActive = "", 100, false
-local InputBox = Instance.new("TextBox", f["Auto farm"]) InputBox.Size, InputBox.Position, InputBox.PlaceholderText, InputBox.Text, InputBox.BackgroundColor3, InputBox.TextColor3, InputBox.Font, InputBox.TextSize, InputBox.ZIndex = UDim2.new(0.95, 0, 0, 32), UDim2.new(0.025, 0, 0, 10), "Ghi tên người chơi...", "", Color3.fromRGB(30, 15, 15), Color3.new(1,1,1), Enum.Font.FredokaOne, 10, 4
-Instance.new("UICorner", InputBox) local InpStroke = Instance.new("UIStroke", InputBox) InpStroke.Color = Color3.fromRGB(230, 40, 40)
-InputBox:GetPropertyChangedSignal("Text"):Connect(function() TargetName = InputBox.Text end)
-createSlider(f["Auto farm"], "Tốc độ xoay (1-1000)", 1, 1000, 100, 50, function(v) FarmSpeed = v end)
-createToggle(f["Auto farm"], "Auto Farm Start/Stop", 100, false, function(v)
-    AutoFarmActive = v
-    if AutoFarmActive then task.spawn(function() local angle = 0 while AutoFarmActive do local tPlayer = nil for _, p in ipairs(Players:GetPlayers()) do if p.Name:lower():sub(1, #TargetName) == TargetName:lower() and TargetName ~= "" then tPlayer = p break end end if tPlayer and tPlayer.Character and tPlayer.Character:FindFirstChild("HumanoidRootPart") and Player.Character and Player.Character:FindFirstChild("HumanoidRootPart") then local tHRP, myHRP = tPlayer.Character.HumanoidRootPart, Player.Character.HumanoidRootPart angle = angle + math.rad(FarmSpeed * 0.05) local offset = Vector3.new(math.cos(angle) * 5, 2, math.sin(angle) * 5) myHRP.CFrame = CFrame.new(tHRP.Position + offset, tHRP.Position) end task.wait() end end) end
-end)
-
--- COMBAT
-local BlueComboActive = false
-createToggle(f["Combat"], "Combo The Strongest Hero 1.0", 10, false, function(v) BlueComboActive = v end)
-Player.CharacterAdded:Connect(function(char) local tool = char:WaitForChild("Tool", 5) or char:FindFirstChildOfClass("Tool") if tool then tool.Activated:Connect(function() if BlueComboActive then local target = nil for _, p in ipairs(Players:GetPlayers()) do if p ~= Player and p.Character and p.Character:FindFirstChild("HumanoidRootPart") then if (Player.Character.HumanoidRootPart.Position - p.Character.HumanoidRootPart.Position).Magnitude < 15 then target = p break end end end if target then Player.Character.HumanoidRootPart.CFrame = target.Character.HumanoidRootPart.CFrame * CFrame.new(0, 0, 3) * CFrame.Angles(0, math.pi, 0) task.spawn(function() for i = 1, 4 do game:GetService("VirtualInputManager"):SendKeyEvent(true, tostring(i), false, game) task.wait(0.1) end end) end end end) end end)
-
--- ESP
-local EspActive = false
-createToggle(f["Esp"], "Esp Player", 10, false, function(v) EspActive = v for _, p in pairs(Players:GetPlayers()) do if p ~= Player and p.Character then local hl = p.Character:FindFirstChild("TSBEsp") if hl then hl:Destroy() end if EspActive then hl = Instance.new("Highlight", p.Character) hl.Name = "TSBEsp" hl.FillColor = Color3.fromRGB(230, 40, 40) end end end end)
-
--- AUTO BLOCK
-local AutoBlockActive = false
-createToggle(f["Auto block"], "Auto Block", 10, false, function(v)
-    AutoBlockActive = v
-    if AutoBlockActive then task.spawn(function() while AutoBlockActive do local danger = false for _, p in ipairs(Players:GetPlayers()) do if p ~= Player and p.Character and p.Character:FindFirstChild("HumanoidRootPart") then if (Player.Character.HumanoidRootPart.Position - p.Character.HumanoidRootPart.Position).Magnitude < 12 and (p.Character:FindFirstChild("Attacking") or p.Character.Humanoid.FloorMaterial == Enum.Material.Air) then danger = true break end end end if danger then game:GetService("VirtualInputManager"):SendKeyEvent(true, "F", false, game) else game:GetService("VirtualInputManager"):SendKeyEvent(false, "F", false, game) end task.wait(0.05) end end) end
-end)
-
--- SETTINGS
-local ColorIndex, Colors = 1, {Color3.fromRGB(230, 40, 40), Color3.fromRGB(255, 105, 180), Color3.fromRGB(255, 255, 255), Color3.fromRGB(150, 85, 255)}
-local ColorBtn = Instance.new("TextButton", f["Settings"]) ColorBtn.Size, ColorBtn.Position, ColorBtn.Text, ColorBtn.BackgroundColor3, ColorBtn.TextColor3, ColorBtn.Font, ColorBtn.TextSize, ColorBtn.ZIndex = UDim2.new(0.95, 0, 0, 32), UDim2.new(0.025, 0, 0, 10), "🎨 Chỉnh màu viền GUI", Color3.fromRGB(30, 15, 15), Color3.new(1,1,1), Enum.Font.FredokaOne, 10, 4
-Instance.new("UICorner", ColorBtn) local ColStroke = Instance.new("UIStroke", ColorBtn) ColStroke.Color = Color3.new(1,1,1)
-ColorBtn.MouseButton1Click:Connect(function() ColorIndex = ColorIndex % #Colors + 1 MainStroke.Color = Colors[ColorIndex] end)
-createSlider(f["Settings"], "Kích thước GUI (%)", 50, 150, 100, 50, function(v) MainImage.Size = UDim2.new(0, 480 * (v/100), 0, 340 * (v/100)) end)
-
--- DEFAULT SELECTION
-f["Server"].Visible = true tabs[1].BackgroundColor3, tabs[1].TextColor3 = Color3.fromRGB(95, 25, 25), Color3.new(1, 1, 1)
+local sbx=Instance.new("Frame",f["Server"]) sbx.Size,sbx.Position,sbx.BackgroundTransparency,sbx.ZIndex=UDim2.new(0.95,0,0,110),UDim2.new(0.025,0,0,10),1,4 Instance.new("UIStroke",sbx).Color=Color3.fromRGB(230,40,40)
+local lbl,fbl,pbl=Instance.new("TextLabel",sbx),Instance.new("TextLabel",sbx),Instance.new("TextLabel",sbx)
+lbl.Size,lbl.Position,lbl.Text,lbl.TextColor3,lbl.Font,lbl.TextSize,lbl.BackgroundTransparency,lbl.ZIndex=UDim2.new(1,-20,0,25),UDim2.new(0,10,0,10),"Đo Độ trễ: 0 ms",Color3.new(1,1,1),Enum.Font.FredokaOne,10,1,5 Instance.new("UIStroke",lbl).Color=Color3.new(0,0,0)
+fbl.Size,fbl.Position,fbl.Text,fbl.TextColor3,fbl.Font,fbl.TextSize,fbl.BackgroundTransparency,fbl.ZIndex=UDim2.new(1,-20,0,25),UDim2.new(0,10,0,35),"Đo fps: 0",Color3.new(1,1,1),Enum.Font.FredokaOne,10,1,5 Instance.new("UIStroke",fbl).Color=Color3.new(0,0,0)
+pbl.Size,pbl.Position,pbl.Text,pbl.TextColor3,pbl.Font,pbl.TextSize,pbl.BackgroundTransparency,pbl.ZIndex=UDim2.new(1,-20,0,25),UDim2.new(0,10,0,60),"Đo ping: 0 ms",Color3.new(1,1,1),Enum.Font.FredokaOne,10,1,5 Instance.new("UIStroke",pbl).Color=Color3.new(0,0,0)
+rs.RenderStepped:Connect(function() local lt=os.clock() task.wait() local ct=os.clock() fbl.Text="Đo fps: "..tostring(math.floor(1/(ct-lt))) pbl.Text="Đo ping: "..tostring(math.floor(st.Network.ServerStatsItem["Data Ping"]:GetValue())).." ms" lbl.Text="Đo Độ trễ: "..tostring(math.floor(st.Network.ServerStatsItem["Internal Delay"]:GetValue())).." ms" end)
+createToggle(f["Fps"],"🚀 Tăng Fps (Tối ưu Map)",10,false,function(v) if v then pcall(function() for _,x in ipairs(workspace:GetDescendants()) do if x:IsA("BasePart") then x.Material=Enum.Material.SmoothPlastic if x:IsA("MeshPart") then x.TextureID="" end elseif x:IsA("Decal") or x:IsA("Texture") then x:Destroy() end end end) end end)
+createSlider(f["Player"],"Tốc độ (Speed)",16,150,16,10,function(v) csp=v end) createSlider(f["Player"],"Nhảy cao (Jump Power)",50,300,50,57,function(v) cjp=v end)
+local tn,fsp,fd,afa="",100,5,false local ib=Instance.new("TextBox",f["Auto farm"]) ib.Size,ib.Position,ib.PlaceholderText=UDim2.new(0.95,0,0,32),UDim2.new(0.025,0,0,10),"Ghi tên người chơi..." ib.BackgroundColor3,ib.TextColor3,ib.Font,ib.TextSize,ib.ZIndex=Color3.fromRGB(30,15,15),Color3.new(1,1,1),Enum.Font.FredokaOne,10,4 Instance.new("UICorner",ib) Instance.new("UIStroke",ib).Color=Color3.fromRGB(230,40,40) ib:GetPropertyChangedSignal("Text"):Connect(function() tn=ib.Text end)
+createSlider(f["Auto farm"],"Tốc độ xoay (1-10000)",1,10000,100,50,function(v) fsp=v end) createSlider(f["Auto farm"],"Khoảng cách (1-100)",1,100,5,97,function(v) fd=v end)
+createToggle(f["Auto farm"],"Auto Farm Start/Stop",144,false,function(v) afa=v if afa then task.spawn(function() local a=0 while afa do local tp=nil for _,p in ipairs(p:GetPlayers()) do if p.Name:lower():sub(1,#tn)==tn:lower() and tn~="" then tp=p break end end if tp and tp.Character and tp.Character:FindFirstChild("HumanoidRootPart") and lp.Character and lp.Character:FindFirstChild("HumanoidRootPart") then local th,mh=tp.Character.HumanoidRootPart,lp.Character.HumanoidRootPart a=a+math.rad(fsp*0.05) local o=Vector3.new(math.cos(a)*fd,2,math.sin(a)*fd) mh.CFrame=CFrame.new(th.Position+o,th.Position) end task.wait() end end) end end)
+local cba,ccd=false,false createToggle(f["Combat"],"Combo The Strongest Hero 1.0",10,false,function(v) cba=v end)
+uis.InputBegan:Connect(function(i,pr) if pr or not cba or ccd then return end if i.UserInputType==Enum.UserInputType.MouseButton1 or i.UserInputType==Enum.UserInputType.Touch then local t=nil local mh=lp.Character and lp.Character:FindFirstChild("HumanoidRootPart") if mh then for _,p in ipairs(p:GetPlayers()) do if p~=lp and p.Character and p.Character:FindFirstChild("HumanoidRootPart") and p.Character:FindFirstChild("Humanoid") and p.Character.Humanoid.Health>0 then if (mh.Position-p.Character.HumanoidRootPart.Position).Magnitude<15 then t=p break end end end end if t and mh then ccd=true mh.CFrame=t.Character.HumanoidRootPart.CFrame*CFrame.new(0,0,3)*CFrame.Angles(0,math.pi,0) task.spawn(function() for k=1,4 do vim:SendKeyEvent(true,tostring(k),false,game) task.wait(0.15) vim:SendKeyEvent(false,tostring(k),false,game) end task.wait(0.5) ccd=false end) end end end)
+local epa=false createToggle(f["Esp"],"Esp Player",10,false,function(v) epa=v for _,p in pairs(p:GetPlayers()) do if p~=lp and p.Character then local hl=p.Character:FindFirstChild("TSBEsp") if hl then hl:Destroy() end if epa then hl=Instance.new("Highlight",p.Character) hl.Name,hl.FillColor="TSBEsp",Color3.fromRGB(230,40,40) end end end end)
+local aba=false createToggle(f["Auto block"],"Auto Block",10,false,function(v) aba=v if aba then task.spawn(function() while aba do local d=false for _,p in ipairs(p:GetPlayers()) do if p~=lp and p.Character and p.Character:FindFirstChild("HumanoidRootPart") then if (lp.Character.HumanoidRootPart.Position-p.Character.HumanoidRootPart.Position).Magnitude<12 and (p.Character:FindFirstChild("Attacking") or p.Character.Humanoid.FloorMaterial==Enum.Material.Air) then d=true break end end end if d then vim:SendKeyEvent(true,"F",false,game) else vim:SendKeyEvent(false,"F",false,game) end task.wait(0.05) end end) end end)
+local ci,cl=1,{Color3.fromRGB(230,40,40),Color3.fromRGB(255,105,180),Color3.fromRGB(255,255,255),Color3.fromRGB(150,85,255)}
+local clb=Instance.new("TextButton",f["Settings"]) clb.Size,clb.Position,clb.Text=UDim2.new(0.95,0,0,32),UDim2.new(0.025,0,0,10),"🎨 Chỉnh màu viền GUI" clb.BackgroundColor3,clb.TextColor3,clb.Font,clb.TextSize,clb.ZIndex=Color3.fromRGB(30,15,15),Color3.new(1,1,1),Enum.Font.FredokaOne,10,4 Instance.new("UICorner",clb) local cls=Instance.new("UIStroke",clb) cls.Color=Color3.new(1,1,1) clb.MouseButton1Click:Connect(function() ci=ci%#cl+1 ms.Color=cl[ci] end)
+createSlider(f["Settings"],"Kích thước GUI (%)",50,150,100,47,function(v) mi.Size=UDim2.new(0,480*(v/100),0,340*(v/100)) end)
+local dcb=Instance.new("TextButton",f["Settings"]) dcb.Size,dcb.Position,dcb.Text=UDim2.new(0.95,0,0,32),UDim2.new(0.025,0,0,94),"🔗 Copy the Discord link" dcb.BackgroundColor3,dcb.TextColor3,dcb.Font,dcb.TextSize,dcb.ZIndex=Color3.fromRGB(45,20,20),Color3.new(1,1,1),Enum.Font.FredokaOne,10,4 Instance.new("UICorner",dcb) local dcs=Instance.new("UIStroke",dcb) dcs.Color=Color3.fromRGB(230,40,40)
+dcb.MouseButton1Click:Connect(function() setclipboard("https://discord.gg/QNp6dqzP4") dcb.Text="✓ Copied Link!" task.wait(2) dcb.Text="🔗 Copy the Discord link" end)
+f["Server"].Visible,tabs[1].BackgroundColor3,tabs[1].TextColor3=true,Color3.fromRGB(95,25,25),Color3.new(1,1,1)
